@@ -13,17 +13,11 @@ class MnistData {
       this.PRIMARY_LABELS =
         'https://storage.googleapis.com/learnjs-data/model-builder/mnist_labels_uint8';
   
-      // Fallback (tfjs-examples mirror)
+      // Fallback (raw GitHub mirror)
       this.FALLBACK_IMAGES =
-        'https://storage.googleapis.com/tfjs-examples/mnist/data/mnist_images.png';
+        'https://raw.githubusercontent.com/tensorflow/tfjs-examples/master/mnist/data/mnist_images.png';
       this.FALLBACK_LABELS =
-        'https://storage.googleapis.com/tfjs-examples/mnist/data/mnist_labels_uint8';
-  
-      // Third fallback (jsDelivr proxy of the same files)
-      this.THIRD_IMAGES =
-        'https://cdn.jsdelivr.net/gh/tensorflow/tfjs-examples@master/mnist/data/mnist_images.png';
-      this.THIRD_LABELS =
-        'https://cdn.jsdelivr.net/gh/tensorflow/tfjs-examples@master/mnist/data/mnist_labels_uint8';
+        'https://raw.githubusercontent.com/tensorflow/tfjs-examples/master/mnist/data/mnist_labels_uint8';
   
       this.trainImages = null;
       this.testImages = null;
@@ -35,15 +29,16 @@ class MnistData {
       const { imageDataBuffer } = await this._loadSpriteMulti();
       const labels = await this._loadLabelsMulti();
   
+      // Use the full buffer (Float32 per pixel)
       const datasetBytesView = new Float32Array(imageDataBuffer);
       this.trainImages = datasetBytesView.slice(0, this.IMAGE_SIZE * this.NUM_TRAIN_ELEMENTS);
-      this.testImages = datasetBytesView.slice(this.IMAGE_SIZE * this.NUM_TRAIN_ELEMENTS);
+      this.testImages  = datasetBytesView.slice(this.IMAGE_SIZE * this.NUM_TRAIN_ELEMENTS);
       this.trainLabels = labels.slice(0, this.NUM_CLASSES * this.NUM_TRAIN_ELEMENTS);
-      this.testLabels = labels.slice(this.NUM_CLASSES * this.NUM_TRAIN_ELEMENTS);
+      this.testLabels  = labels.slice(this.NUM_CLASSES * this.NUM_TRAIN_ELEMENTS);
     }
   
     async _loadSpriteMulti() {
-      for (const url of [this.PRIMARY_IMAGES, this.FALLBACK_IMAGES, this.THIRD_IMAGES]) {
+      for (const url of [this.PRIMARY_IMAGES, this.FALLBACK_IMAGES]) {
         try { return await this._loadSprite(url); }
         catch (e) { console.warn('[MNIST] sprite failed for', url, e); }
       }
@@ -51,7 +46,7 @@ class MnistData {
     }
   
     async _loadLabelsMulti() {
-      for (const url of [this.PRIMARY_LABELS, this.FALLBACK_LABELS, this.THIRD_LABELS]) {
+      for (const url of [this.PRIMARY_LABELS, this.FALLBACK_LABELS]) {
         try { return await this._loadLabels(url); }
         catch (e) { console.warn('[MNIST] labels failed for', url, e); }
       }
@@ -79,13 +74,14 @@ class MnistData {
             canvas.width = img.width;
             canvas.height = chunkSize;
   
-            const datasetBytesBuffer = new ArrayBuffer(this.NUM_DATASET_ELEMENTS * this.IMAGE_SIZE);
+            // ❗ FIX: allocate 4 bytes per Float32
+            const datasetBytesBuffer = new ArrayBuffer(this.NUM_DATASET_ELEMENTS * this.IMAGE_SIZE * 4);
   
             for (let i = 0; i < this.NUM_DATASET_ELEMENTS / chunkSize; i++) {
               const viewChunk = new Float32Array(
                 datasetBytesBuffer,
-                i * this.IMAGE_SIZE * chunkSize,
-                this.IMAGE_SIZE * chunkSize
+                i * this.IMAGE_SIZE * chunkSize * 4,     // byte offset
+                this.IMAGE_SIZE * chunkSize               // length in elements
               );
   
               ctx.clearRect(0, 0, canvas.width, canvas.height);
