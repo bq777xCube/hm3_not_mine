@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>MNIST Denoiser (Autoencoder, TFJS)</title>
-  <link rel="stylesheet" href="style.css?v=3" />
-  <!-- Load TFJS first; use defer so it's ready by DOMContentLoaded -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- TensorFlow.js -->
   <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js" defer></script>
-  <script src="mnist.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="mnist.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
   <header>
@@ -18,29 +18,36 @@
 
   <section class="panel">
     <div class="controls">
-      <button id="btnLoad">1) Load MNIST</button>
+      <div class="row">
+        <button id="btnLoad">1) Load <span id="datasetName">TinyMNIST</span></button>
+        <label class="inline">
+          <input id="useReal" type="checkbox" />
+          Use Real MNIST (~54 MB, slower)
+        </label>
+      </div>
+
       <label class="inline">
         Noise σ:
         <input id="noise" type="range" min="0" max="0.8" step="0.05" value="0.4" />
         <span id="noiseVal">0.40</span>
       </label>
 
-      <label class="inline">
-        Epochs:
+      <label class="inline">Epochs:
         <input id="epochs" type="number" min="1" max="20" value="5"/>
       </label>
 
-      <label class="inline">
-        Batch:
+      <label class="inline">Batch:
         <input id="batch" type="number" min="32" max="1024" step="32" value="256"/>
       </label>
 
-      <button id="btnBuild">2) Build Model</button>
-      <button id="btnTrain">Train</button>
-      <button id="btnTest">3) Test 5 Random</button>
-      <button id="btnSave">4) Save Model</button>
-      <button id="btnLoadModel">Load Saved</button>
-      <button id="btnClear">Clear</button>
+      <div class="row">
+        <button id="btnBuild">2) Build Model</button>
+        <button id="btnTrain">Train</button>
+        <button id="btnTest">3) Test 5 Random</button>
+        <button id="btnSave">4) Save Model</button>
+        <button id="btnLoadModel">Load Saved</button>
+        <button id="btnClear">Clear</button>
+      </div>
     </div>
 
     <div class="logs">
