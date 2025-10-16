@@ -4,14 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>MNIST Denoiser (Autoencoder, TFJS)</title>
-  <link rel="stylesheet" href="style.css" />
-  <!-- TensorFlow.js -->
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js"></script>
+  <link rel="stylesheet" href="style.css?v=3" />
+  <!-- Load TFJS first; use defer so it's ready by DOMContentLoaded -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0/dist/tf.min.js" defer></script>
+  <script src="mnist.js?v=3" defer></script>
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <header>
     <h1>Homework: Train Denoiser with Autoencoder</h1>
-    <p class="sub">Step 1: add random noise → Step 2: train CNN autoencoder → Step 3: test 5 random → Step 4: save & reload</p>
+    <p class="sub">1) add noise → 2) train CNN autoencoder → 3) test 5 random → 4) save & reload</p>
   </header>
 
   <section class="panel">
@@ -59,10 +61,7 @@
   </section>
 
   <footer>
-    <p>Tip: training runs <em>in-browser</em>. Model is saved to <code>indexeddb://mnist-denoiser</code>.</p>
+    <p>Tip: model saves to <code>indexeddb://mnist-denoiser</code>. Open DevTools → Console/Network if something fails.</p>
   </footer>
-
-  <script src="mnist.js"></script>
-  <script src="app.js"></script>
 </body>
 </html>

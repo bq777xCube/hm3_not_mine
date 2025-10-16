@@ -32,6 +32,6 @@
   .grid { padding: 16px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .grid h3 { margin: 6px 0 10px; }
   .canvases { display: grid; grid-template-columns: repeat(5, 56px); gap: 8px; }
-  .canvases canvas { width: 56px; height: 56px; border-radius: 6px; background: black; }
+  .canvases canvas { width: 56px; height: 56px; border-radius: 6px; background: black }
   footer { color: var(--muted); padding: 10px 20px 24px; }
   
